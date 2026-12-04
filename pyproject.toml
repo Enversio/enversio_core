@@ -39,11 +39,11 @@ dependencies = [
   "graphene<3.0",
   "graphql-core>=2.3.2,<3",
   "graphql-relay>=2.0.1,<3",
-  "lxml>=4.9.3,<5",
+  "lxml>=6.2.0,<7",
   "markdown>=3.1.1,<4",
   "measurement>=3.2.2,<4",
   "micawber>=0.5.5,<0.6",
-  "oauthlib~=4.0",
+  "oauthlib>=4.0.1,<5",
   "petl==1.7.17",
   "phonenumberslite>=9.0.7,<10",
   "pillow>=13.0.0,<14",
@@ -89,7 +89,7 @@ dependencies = [
   "razorpay~=1.2",
   # Needed by razorpay or it will raise `ModuleNotFoundError: No module named 'pkg_resources'`
   # when dev dependencies aren't installed
-  "setuptools>=78.1.1",
+  "setuptools>=80.10.2,<81",
 ]
 
   [[project.authors]]
@@ -197,6 +197,9 @@ required-version = ">=0.13.5"
 
 environments = [ "platform_python_implementation != 'PyPy'" ]
 package = false
+# Authorize.Net's SDK pins lxml 4.x. The staging compatibility build uses the
+# security-fixed parser; validate its XML and email paths in the gateway tests.
+override-dependencies = [ "lxml>=6.2.0,<7" ]
 exclude-newer = "3 weeks"
 
 [tool.uv.exclude-newer-package]
@@ -209,7 +212,9 @@ virtualenv = "2026-10-22T20:11:00Z" # https://pypi.org/pypi/virtualenv/21.14.13/
 pyasn1 = "2026-10-27T06:33:00Z" # https://pypi.org/pypi/pyasn1/0.6.5/json
 authlib = "2026-11-01T20:40:00Z" # https://pypi.org/pypi/authlib/1.9.2/json
 joserfc = "2026-10-19T00:31:00Z" # https://pypi.org/pypi/joserfc/1.7.7/json
-oauthlib = "2026-09-28T06:02:00Z" # https://pypi.org/pypi/oauthlib/4.0.0/json
+# Security update: 6.2.0 fixes XML parser issues; explicitly allow this release
+# within the usual three-week cooldown. Other packages retain their cutoff.
+lxml = "2026-11-28T00:00:00Z" # https://github.com/lxml/lxml/releases/tag/lxml-6.2.0
 vcrpy = "2026-06-16T13:21:00Z" # https://pypi.org/pypi/vcrpy/8.2.1/json
 django = "2026-11-03T15:25:00Z" # https://pypi.org/pypi/django/5.2.19/json
 
